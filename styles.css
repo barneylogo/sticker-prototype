@@ -105,6 +105,167 @@ a:hover {
   font-weight: 500;
 }
 
+.stars-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.stars-badge:hover {
+  text-decoration: none;
+  background: #fde68a;
+}
+
+.format-options {
+  display: grid;
+  gap: 10px;
+}
+
+.format-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.format-option:hover {
+  border-color: #93c5fd;
+}
+
+.format-option.selected {
+  border-color: var(--accent);
+  background: #f0f9ff;
+}
+
+.format-option input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.format-option .format-body {
+  flex: 1;
+}
+
+.format-option .format-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.format-option .format-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.format-option .format-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: #92400e;
+  white-space: nowrap;
+}
+
+.cost-breakdown {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+.cost-row.total {
+  margin-top: 8px;
+  margin-bottom: 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-weight: 700;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.cost-row .stars {
+  color: #92400e;
+  font-weight: 700;
+}
+
+.cost-warning {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 13px;
+}
+
+.btn-stars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.balance-card {
+  text-align: center;
+  padding: 28px 16px;
+}
+
+.balance-card .balance-amount {
+  font-size: 40px;
+  font-weight: 800;
+  color: #92400e;
+  margin: 8px 0;
+}
+
+.star-pack-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.star-pack {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.star-pack:hover {
+  border-color: var(--accent);
+}
+
+.star-pack strong {
+  font-size: 16px;
+}
+
+.star-pack .price-tag {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 /* Main content */
 .app-main {
   flex: 1;

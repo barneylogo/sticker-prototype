@@ -15,6 +15,7 @@
     <header class="app-header">
       <a class="back" href="index.html">←</a>
       <h1>Remix sticker</h1>
+      <a class="stars-badge" href="credits.html">⭐ 120</a>
     </header>
 
     <main class="app-main no-bottom-nav">
@@ -74,6 +75,28 @@
       </section>
 
       <section class="section">
+        <h2 class="section-title">Output format</h2>
+        <div class="format-options" id="remix-format">
+          <label class="format-option selected">
+            <input type="radio" name="remix-format" value="static" checked>
+            <div class="format-body">
+              <div class="format-title">Static</div>
+              <p class="format-desc">Single remixed sticker image</p>
+            </div>
+            <span class="format-price">5 ⭐</span>
+          </label>
+          <label class="format-option">
+            <input type="radio" name="remix-format" value="animated">
+            <div class="format-body">
+              <div class="format-title">Animated</div>
+              <p class="format-desc">Looping remixed video sticker</p>
+            </div>
+            <span class="format-price">15 ⭐</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="section">
         <div class="field">
           <label>Fine-tune prompt (optional)</label>
           <textarea placeholder="Keep the same pose and expression…">Same thumbs up pose, replace character with Max the dog, cartoon style</textarea>
@@ -81,9 +104,31 @@
       </section>
 
       <div class="sticky-footer">
-        <a class="btn btn-primary" href="generating.html">Generate remix →</a>
+        <a id="remix-generate-btn" class="btn btn-primary btn-stars" href="generating.html">Generate remix · 5 ⭐</a>
       </div>
     </main>
   </div>
+
+  <script src="credits.js"></script>
+  <script>
+    const remixFormat = document.getElementById('remix-format');
+    const remixBtn = document.getElementById('remix-generate-btn');
+
+    function updateRemixCost() {
+      const format = remixFormat.querySelector('input:checked').value;
+      const cost = STAR_PRICING[format];
+      remixBtn.textContent = `Generate remix · ${cost} ⭐`;
+      saveGenerationPrefs({ stickerCount: 1, format, cost });
+    }
+
+    remixFormat.addEventListener('change', () => {
+      remixFormat.querySelectorAll('.format-option').forEach((option) => {
+        option.classList.toggle('selected', option.querySelector('input').checked);
+      });
+      updateRemixCost();
+    });
+
+    updateRemixCost();
+  </script>
 </body>
 </html>

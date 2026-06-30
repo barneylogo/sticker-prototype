@@ -15,14 +15,36 @@
     <header class="app-header">
       <a class="back" href="create-pack.html">←</a>
       <h1>Style &amp; ideas</h1>
-      <span class="step">2 / 3</span>
+      <a class="stars-badge" href="credits.html" title="Get Telegram Stars">⭐ 120</a>
     </header>
 
     <main class="app-main no-bottom-nav">
       <div class="dev-note">
         <strong>Dev note</strong>
-        Step 2: pick a visual style, select AI-suggested sticker ideas, and add the user's own ideas. Each selected idea becomes one sticker in the pack.
+        Step 2: visual style, static vs animated format, sticker ideas (AI + user), and Telegram Stars cost before generation.
       </div>
+
+      <section class="section">
+        <h2 class="section-title">Sticker format</h2>
+        <div class="format-options" id="format-options">
+          <label class="format-option selected">
+            <input type="radio" name="format" value="static" checked>
+            <div class="format-body">
+              <div class="format-title">Static stickers</div>
+              <p class="format-desc">512×512 WebP · Best for reactions and everyday chat</p>
+            </div>
+            <span class="format-price">5 ⭐ / each</span>
+          </label>
+          <label class="format-option">
+            <input type="radio" name="format" value="animated">
+            <div class="format-body">
+              <div class="format-title">Animated stickers</div>
+              <p class="format-desc">Short looping WebM · Dance, wave, celebrate…</p>
+            </div>
+            <span class="format-price">15 ⭐ / each</span>
+          </label>
+        </div>
+      </section>
 
       <section class="section">
         <h2 class="section-title">Visual style</h2>
@@ -67,36 +89,111 @@
       </section>
 
       <section class="section">
-        <h2 class="section-title">Summary</h2>
+        <h2 class="section-title">Summary &amp; cost</h2>
         <div class="card">
           <p style="margin:0;"><strong>Asset:</strong> Max</p>
           <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
             <img src="images/assets/max-primary.jpg" alt="Max" style="width:40px;height:40px;border-radius:8px;object-fit:cover;">
             <span style="font-size:13px;color:var(--text-muted);">Reference photo attached</span>
           </div>
+          <p id="summary-format" style="margin:8px 0 0;"><strong>Format:</strong> Static stickers</p>
           <p style="margin:8px 0 0;"><strong>Style:</strong> Cartoon</p>
           <p id="summary-count" style="margin:8px 0 0;"><strong>Stickers:</strong> 6 selected · Reaction pack</p>
+
+          <div class="cost-breakdown">
+            <div class="cost-row">
+              <span id="cost-line-label">6 × static @ 5 ⭐</span>
+              <span id="cost-line-total" class="stars">30 ⭐</span>
+            </div>
+            <div class="cost-row">
+              <span>Your balance</span>
+              <span class="stars">120 ⭐</span>
+            </div>
+            <div class="cost-row total">
+              <span>Total cost</span>
+              <span id="cost-total" class="stars">30 ⭐</span>
+            </div>
+          </div>
+
+          <div id="cost-warning" class="cost-warning" style="display:none;">
+            Not enough Stars. You need <span id="cost-shortfall">0</span> more ⭐.
+            <div class="btn-row" style="margin-top:10px;margin-bottom:0;">
+              <a class="btn btn-secondary" href="credits.html">Get Telegram Stars</a>
+            </div>
+          </div>
         </div>
       </section>
 
       <div class="sticky-footer">
-        <a class="btn btn-primary" href="generating.html">Generate pack →</a>
+        <a id="generate-btn" class="btn btn-primary btn-stars" href="generating.html">Generate pack · 30 ⭐</a>
       </div>
     </main>
   </div>
 
+  <script src="credits.js"></script>
   <script>
     const aiIdeas = document.getElementById('ai-ideas');
     const customIdeas = document.getElementById('custom-ideas');
     const ideaInput = document.getElementById('idea-input');
     const summaryCount = document.getElementById('summary-count');
+    const summaryFormat = document.getElementById('summary-format');
+    const costLineLabel = document.getElementById('cost-line-label');
+    const costLineTotal = document.getElementById('cost-line-total');
+    const costTotal = document.getElementById('cost-total');
+    const costWarning = document.getElementById('cost-warning');
+    const costShortfall = document.getElementById('cost-shortfall');
+    const generateBtn = document.getElementById('generate-btn');
+    const formatOptions = document.getElementById('format-options');
 
-    function updateSummary() {
+    function selectedCount() {
       const selectedAi = aiIdeas.querySelectorAll('.chip.selected').length;
       const selectedCustom = customIdeas.querySelectorAll('.chip.selected').length;
-      const total = selectedAi + selectedCustom;
-      summaryCount.innerHTML = `<strong>Stickers:</strong> ${total} selected · Reaction pack`;
+      return selectedAi + selectedCustom;
     }
+
+    function selectedFormat() {
+      return formatOptions.querySelector('input[name="format"]:checked').value;
+    }
+
+    function updateSummary() {
+      const total = selectedCount();
+      const format = selectedFormat();
+      const unit = STAR_PRICING[format];
+      const cost = starCost(total, format);
+      const affordable = canAfford(total, format);
+
+      summaryCount.innerHTML = `<strong>Stickers:</strong> ${total} selected · Reaction pack`;
+      summaryFormat.innerHTML = `<strong>Format:</strong> ${formatLabel(format)} stickers`;
+      costLineLabel.textContent = `${total} × ${format} @ ${unit} ⭐`;
+      costLineTotal.textContent = formatStars(cost);
+      costTotal.textContent = formatStars(cost);
+      generateBtn.textContent = affordable
+        ? `Generate pack · ${cost} ⭐`
+        : 'Not enough Stars';
+
+      if (affordable) {
+        generateBtn.className = 'btn btn-primary btn-stars';
+        generateBtn.href = 'generating.html';
+        generateBtn.style.pointerEvents = '';
+        costWarning.style.display = 'none';
+        saveGenerationPrefs({ stickerCount: total, format });
+      } else {
+        generateBtn.className = 'btn btn-primary btn-stars';
+        generateBtn.href = 'credits.html';
+        generateBtn.style.opacity = '0.7';
+        costWarning.style.display = 'block';
+        costShortfall.textContent = cost - USER_STARS;
+      }
+
+      generateBtn.style.opacity = affordable ? '1' : '0.85';
+    }
+
+    formatOptions.addEventListener('change', () => {
+      formatOptions.querySelectorAll('.format-option').forEach((option) => {
+        option.classList.toggle('selected', option.querySelector('input').checked);
+      });
+      updateSummary();
+    });
 
     aiIdeas.addEventListener('click', (event) => {
       const chip = event.target.closest('.chip[data-toggle]');

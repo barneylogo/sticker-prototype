@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telegram Stars — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Get Stars</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a class="back" href="create-pack-style.html">←</a>
+      <h1>Get Stars</h1>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Top up via Telegram Stars (in-app purchase). Stars are spent when generating stickers. Use Telegram Payments API / Stars invoice flow.
+      </div>
+
+      <section class="section">
+        <div class="card balance-card">
+          <p style="margin:0;font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:600;">Your balance</p>
+          <div class="balance-amount">120 ⭐</div>
+          <p style="margin:0;font-size:14px;color:var(--text-muted);">Telegram Stars</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Generation pricing</h2>
+        <div class="card" style="font-size:14px;">
+          <p style="margin:0 0 8px;"><strong>Static sticker</strong> · 5 ⭐ each</p>
+          <p style="margin:0;"><strong>Animated sticker</strong> · 15 ⭐ each</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Buy Stars</h2>
+        <div class="star-pack-grid">
+          <div class="star-pack">
+            <div>
+              <strong>50 ⭐</strong>
+              <div class="price-tag">$0.99 · Telegram checkout</div>
+            </div>
+            <span class="badge mvp">Buy</span>
+          </div>
+          <div class="star-pack" style="border-color:var(--accent);">
+            <div>
+              <strong>150 ⭐</strong>
+              <div class="price-tag">$2.99 · Best value</div>
+            </div>
+            <span class="badge mvp">Buy</span>
+          </div>
+          <div class="star-pack">
+            <div>
+              <strong>500 ⭐</strong>
+              <div class="price-tag">$8.99 · Telegram checkout</div>
+            </div>
+            <span class="badge mvp">Buy</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Example costs</h2>
+        <div class="card" style="font-size:13px;color:var(--text-muted);">
+          <p>5 static stickers = <strong style="color:#92400e;">25 ⭐</strong></p>
+          <p>5 animated stickers = <strong style="color:#92400e;">75 ⭐</strong></p>
+          <p>Remix 1 animated sticker = <strong style="color:#92400e;">15 ⭐</strong></p>
+        </div>
+      </section>
+
+      <div class="sticky-footer">
+        <a class="btn btn-ghost" href="create-pack-style.html">Back to create pack</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -14,23 +14,34 @@
 
     <header class="app-header">
       <h1>Generating pack…</h1>
+      <a class="stars-badge" href="credits.html">⭐ 120</a>
     </header>
 
     <main class="app-main no-bottom-nav">
       <div class="dev-note">
         <strong>Dev note</strong>
-        Async job UI. Poll or websocket for per-sticker progress. Allow backgrounding (user can leave and get Telegram notification when done). Retry failed items individually.
+        Charge Telegram Stars before or when generation starts. Show async progress; refund or retry policy for failed stickers TBD.
       </div>
 
       <section class="section">
         <div class="card" style="text-align:center;padding:24px;">
           <div style="font-size:40px;margin-bottom:12px;">⚙️</div>
-          <strong>Creating 5 stickers for Max</strong>
-          <p style="margin:8px 0 0;font-size:14px;color:var(--text-muted);">Cartoon · Reaction pack</p>
+          <strong id="gen-title">Creating stickers for Max</strong>
+          <p id="gen-subtitle" style="margin:8px 0 0;font-size:14px;color:var(--text-muted);">Static · Cartoon · Reaction pack</p>
           <div class="progress-bar">
             <div class="fill" style="width:60%;"></div>
           </div>
-          <p style="margin:0;font-size:13px;color:var(--text-muted);">3 of 5 complete · ~45 sec remaining</p>
+          <p id="gen-progress" style="margin:0;font-size:13px;color:var(--text-muted);">3 of 6 complete · ~45 sec remaining</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div class="cost-row" style="margin:0;">
+            <span>Stars charged</span>
+            <span id="gen-cost" class="stars">30 ⭐</span>
+          </div>
+          <p id="gen-cost-note" style="margin:8px 0 0;font-size:12px;color:var(--text-muted);">Paid via Telegram Stars · Balance now 90 ⭐</p>
         </div>
       </section>
 
@@ -76,15 +87,13 @@
           </div>
           <span class="status pending">—</span>
         </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">States to implement</h2>
-        <div class="card" style="font-size:13px;color:var(--text-muted);">
-          <p><strong>Loading:</strong> progress bar + per-item status</p>
-          <p><strong>Partial failure:</strong> retry button on failed stickers</p>
-          <p><strong>Complete:</strong> auto-navigate to Preview</p>
-          <p><strong>Background:</strong> “We’ll notify you in Telegram”</p>
+        <div class="list-item">
+          <div class="thumb" style="font-size:18px;">🕶️</div>
+          <div class="meta">
+            <div class="name">Wearing sunglasses</div>
+            <div class="sub">Queued · Your idea</div>
+          </div>
+          <span class="status pending">—</span>
         </div>
       </section>
 
@@ -94,5 +103,21 @@
       </div>
     </main>
   </div>
+
+  <script src="credits.js"></script>
+  <script>
+    const prefs = loadGenerationPrefs();
+    const count = prefs.stickerCount || 6;
+    const format = prefs.format || 'static';
+    const cost = prefs.cost || starCost(count, format);
+    const remaining = USER_STARS - cost;
+
+    document.getElementById('gen-title').textContent = `Creating ${count} ${format} stickers for Max`;
+    document.getElementById('gen-subtitle').textContent = `${formatLabel(format)} · Cartoon · Reaction pack`;
+    document.getElementById('gen-progress').textContent = `3 of ${count} complete · ~45 sec remaining`;
+    document.getElementById('gen-cost').textContent = formatStars(cost);
+    document.getElementById('gen-cost-note').textContent =
+      `Paid via Telegram Stars · Balance now ${Math.max(remaining, 0)} ⭐`;
+  </script>
 </body>
 </html>
