@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remix Sticker — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Remix</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a class="back" href="index.html">←</a>
+      <h1>Remix sticker</h1>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Import existing Telegram sticker → AI reproduces pose/emotion/style with user's asset. Not face-swap: full character replacement while preserving composition.
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">1. Source sticker</h2>
+        <div class="card-grid" style="grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;">
+          <div>
+            <img class="compare-image" src="images/stickers/max/remix-original.png" alt="Imported source sticker">
+            <p style="font-size:12px;text-align:center;color:var(--text-muted);margin:8px 0 0;">Imported from Telegram</p>
+          </div>
+          <div style="text-align:center;font-size:24px;color:var(--text-muted);">→</div>
+          <div>
+            <img class="compare-image" src="images/stickers/max/remix-result.png" alt="Remix preview" style="opacity:0.85;">
+            <p style="font-size:12px;text-align:center;color:var(--text-muted);margin:8px 0 0;">Preview (after generate)</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <p style="margin:0;font-size:13px;"><strong>Detected:</strong> Thumbs up · Cartoon · Happy pose</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">2. Replace with your asset</h2>
+        <div class="card-grid three">
+          <div class="card-tile has-image selected">
+            <img src="images/assets/max-primary.jpg" alt="Max">
+            <div class="tile-caption"><span class="label">Max</span></div>
+          </div>
+          <div class="card-tile has-image">
+            <img src="images/assets/sarah-primary.jpg" alt="Sarah">
+            <div class="tile-caption"><span class="label">Sarah</span></div>
+          </div>
+          <a href="asset-add.html" class="card-tile">
+            <span class="icon">➕</span>
+            <span>Add</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">3. Before / after</h2>
+        <div class="card-grid" style="grid-template-columns:1fr 1fr;">
+          <div>
+            <p style="font-size:12px;color:var(--text-muted);margin:0 0 6px;">Original</p>
+            <img class="compare-image" src="images/stickers/max/remix-original.png" alt="Original sticker">
+          </div>
+          <div>
+            <p style="font-size:12px;color:var(--text-muted);margin:0 0 6px;">Remixed with Max</p>
+            <img class="compare-image" src="images/stickers/max/remix-result.png" alt="Remixed sticker">
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="field">
+          <label>Fine-tune prompt (optional)</label>
+          <textarea placeholder="Keep the same pose and expression…">Same thumbs up pose, replace character with Max the dog, cartoon style</textarea>
+        </div>
+      </section>
+
+      <div class="sticky-footer">
+        <a class="btn btn-primary" href="generating.html">Generate remix →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

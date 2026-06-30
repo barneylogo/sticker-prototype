@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pack Preview — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Pack Preview</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a class="back" href="index.html">←</a>
+      <h1 id="pack-header">Reaction Pack</h1>
+      <a id="publish-link" class="action-link" href="publish.html?pack=max">Publish</a>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Grid of generated stickers. Tap to view detail, regenerate single sticker, or remove from pack. Static WebP 512×512 for Telegram.
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">Switch sample pack</h2>
+        <div class="chip-row" id="pack-switcher">
+          <a class="chip selected" href="preview.html?pack=max">Max · Cartoon</a>
+          <a class="chip" href="preview.html?pack=sarah">Sarah · Anime</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img id="pack-asset-photo" src="images/assets/max-primary.jpg" alt="Asset" style="width:48px;height:48px;border-radius:10px;object-fit:cover;">
+            <div>
+              <p id="pack-summary" style="margin:0;"><strong>Max · Cartoon reaction pack</strong></p>
+              <p id="pack-status" style="margin:6px 0 0;font-size:13px;color:var(--text-muted);">5 stickers · Draft · Not published</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Stickers</h2>
+        <div class="sticker-grid" id="sticker-grid"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Actions</h2>
+        <div class="btn-row">
+          <a id="publish-btn" class="btn btn-primary" href="publish.html?pack=max">Publish to Telegram</a>
+          <a class="btn btn-secondary" href="create-pack-style.html">Regenerate all</a>
+          <a class="btn btn-ghost" href="create-pack.html">Add more stickers</a>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html">
+        <span class="nav-icon">🏠</span>
+        Home
+      </a>
+      <a href="assets.html">
+        <span class="nav-icon">📁</span>
+        Assets
+      </a>
+      <a href="create-pack.html">
+        <span class="nav-icon">✨</span>
+        Create
+      </a>
+      <a href="preview.html" class="active">
+        <span class="nav-icon">📦</span>
+        Packs
+      </a>
+    </nav>
+  </div>
+
+  <script src="packs.js"></script>
+  <script>
+    const packId = getPackId();
+    const pack = getPack(packId);
+
+    document.getElementById('pack-header').textContent = pack.headerTitle;
+    document.getElementById('pack-summary').innerHTML = `<strong>${pack.summaryTitle}</strong>`;
+    document.getElementById('pack-status').textContent = pack.statusDetail;
+    document.getElementById('pack-asset-photo').src = pack.assetPhoto;
+    document.getElementById('pack-asset-photo').alt = pack.assetName;
+    document.getElementById('publish-link').href = publishUrl(packId);
+    document.getElementById('publish-btn').href = publishUrl(packId);
+
+    document.querySelectorAll('#pack-switcher .chip').forEach((chip) => {
+      chip.classList.toggle('selected', chip.href.includes(`pack=${packId}`));
+    });
+
+    const grid = document.getElementById('sticker-grid');
+    stickerIds(pack).forEach((id) => {
+      const sticker = pack.stickers[id];
+      const link = document.createElement('a');
+      link.href = stickerDetailUrl(packId, id);
+      link.className = 'sticker-cell has-image';
+      link.innerHTML = `
+        <img src="${stickerImagePath(pack, id)}" alt="${sticker.title}">
+        <span class="caption">${sticker.title}</span>
+      `;
+      grid.appendChild(link);
+    });
+
+    const addCell = document.createElement('div');
+    addCell.className = 'sticker-cell';
+    addCell.style.cssText = 'border-style:dotted;opacity:0.5;';
+    addCell.textContent = '+ Add more';
+    grid.appendChild(addCell);
+  </script>
+</body>
+</html>

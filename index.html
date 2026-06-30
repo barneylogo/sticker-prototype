@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Home</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <h1>My Stickers</h1>
+    </header>
+
+    <main class="app-main">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Entry point after Telegram auth. Show recent packs, quick actions, and empty state when user has no assets yet.
+      </div>
+
+      <section class="hero">
+        <div class="logo">🎨</div>
+        <h2>Your Personal Sticker Universe</h2>
+        <p>Create packs featuring your friends, pets, and favorite characters.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Quick actions</h2>
+        <div class="quick-actions">
+          <a class="btn btn-primary" href="create-pack.html">✨ Create new pack</a>
+          <a class="btn btn-secondary" href="remix.html">🔄 Remix a sticker</a>
+          <a class="btn btn-ghost" href="assets.html">📁 Manage assets</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Recent packs</h2>
+        <a href="preview.html?pack=max" class="list-item" style="text-decoration:none;color:inherit;">
+          <div class="thumb has-image"><img src="images/stickers/max/laughing.png" alt="Max pack cover"></div>
+          <div class="meta">
+            <div class="name">Reaction Pack · Max the dog</div>
+            <div class="sub">5 stickers · Created yesterday</div>
+          </div>
+          <span class="badge mvp">Draft</span>
+        </a>
+        <a href="preview.html?pack=sarah" class="list-item" style="text-decoration:none;color:inherit;">
+          <div class="thumb has-image"><img src="images/stickers/sarah/laughing.png" alt="Sarah pack cover"></div>
+          <div class="meta">
+            <div class="name">Anime Pack · Sarah</div>
+            <div class="sub">5 stickers · Published 3 days ago</div>
+          </div>
+          <span class="badge mvp">Live</span>
+        </a>
+      </section>
+
+      <section class="flow-map">
+        <h3>Prototype flow map</h3>
+        <ol>
+          <li><a href="assets.html">Asset Library</a> → add characters</li>
+          <li><a href="create-pack.html">Create Pack</a> → style &amp; generate</li>
+          <li><a href="generating.html">Generating</a> → progress</li>
+          <li><a href="preview.html?pack=max">Preview Max pack</a> → <a href="publish.html?pack=max">Publish</a></li>
+          <li><a href="preview.html?pack=sarah">Preview Sarah pack</a> → <a href="publish.html?pack=sarah">Publish</a></li>
+          <li><a href="remix.html">Remix</a> → alternate creation path</li>
+        </ol>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="active">
+        <span class="nav-icon">🏠</span>
+        Home
+      </a>
+      <a href="assets.html">
+        <span class="nav-icon">📁</span>
+        Assets
+      </a>
+      <a href="create-pack.html">
+        <span class="nav-icon">✨</span>
+        Create
+      </a>
+      <a href="preview.html">
+        <span class="nav-icon">📦</span>
+        Packs
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

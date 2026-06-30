@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Pack — Step 1 — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Create Pack (1/3)</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a class="back" href="index.html">←</a>
+      <h1>Create pack</h1>
+      <span class="step">1 / 3</span>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Step 1: select one or more saved assets. Multi-select enables multi-character stickers (post-MVP for complex scenes; basic multi-select can ship in v1).
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">Select assets</h2>
+        <p style="margin:0 0 12px;font-size:14px;color:var(--text-muted);">Choose who appears in this pack.</p>
+        <div class="card-grid three">
+          <div class="card-tile has-image selected">
+            <img src="images/assets/max-primary.jpg" alt="Max">
+            <div class="tile-caption">
+              <span class="label">Max</span><br>
+              <span>✓ Selected</span>
+            </div>
+          </div>
+          <div class="card-tile has-image">
+            <img src="images/assets/sarah-primary.jpg" alt="Sarah">
+            <div class="tile-caption"><span class="label">Sarah</span></div>
+          </div>
+          <div class="card-tile has-image">
+            <img src="images/assets/car-primary.jpg" alt="My car">
+            <div class="tile-caption"><span class="label">My car</span></div>
+          </div>
+          <a href="asset-add.html" class="card-tile">
+            <span class="icon">➕</span>
+            <span class="label">Add new</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Pack type</h2>
+        <div class="btn-row" style="margin-top:0;">
+          <div class="card" style="border-color:var(--accent);">
+            <strong>Reaction pack</strong>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--text-muted);">Auto-generate common emotions: laugh, cry, celebrate, thanks, good morning…</p>
+          </div>
+          <div class="card" style="opacity:0.7;">
+            <strong>Custom pack</strong>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--text-muted);">Pick specific ideas and prompts manually.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="sticky-footer">
+        <a class="btn btn-primary" href="create-pack-style.html">Continue →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

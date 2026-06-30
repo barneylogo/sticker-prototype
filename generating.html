@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generating — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Generating</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <h1>Generating pack…</h1>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Async job UI. Poll or websocket for per-sticker progress. Allow backgrounding (user can leave and get Telegram notification when done). Retry failed items individually.
+      </div>
+
+      <section class="section">
+        <div class="card" style="text-align:center;padding:24px;">
+          <div style="font-size:40px;margin-bottom:12px;">⚙️</div>
+          <strong>Creating 5 stickers for Max</strong>
+          <p style="margin:8px 0 0;font-size:14px;color:var(--text-muted);">Cartoon · Reaction pack</p>
+          <div class="progress-bar">
+            <div class="fill" style="width:60%;"></div>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text-muted);">3 of 5 complete · ~45 sec remaining</p>
+        </div>
+      </section>
+
+      <section class="section progress-list">
+        <h2 class="section-title">Progress</h2>
+        <div class="list-item">
+          <div class="thumb has-image"><img src="images/stickers/max/laughing.png" alt="Laughing"></div>
+          <div class="meta">
+            <div class="name">Laughing</div>
+            <div class="sub">Done</div>
+          </div>
+          <span class="status done">✓</span>
+        </div>
+        <div class="list-item">
+          <div class="thumb has-image"><img src="images/stickers/max/crying.png" alt="Crying"></div>
+          <div class="meta">
+            <div class="name">Crying</div>
+            <div class="sub">Done</div>
+          </div>
+          <span class="status done">✓</span>
+        </div>
+        <div class="list-item">
+          <div class="thumb has-image"><img src="images/stickers/max/celebrate.png" alt="Celebrating"></div>
+          <div class="meta">
+            <div class="name">Celebrating</div>
+            <div class="sub">Generating…</div>
+          </div>
+          <span class="status active">…</span>
+        </div>
+        <div class="list-item">
+          <div class="thumb has-image"><img src="images/stickers/max/thanks.png" alt="Thanks"></div>
+          <div class="meta">
+            <div class="name">Thanks</div>
+            <div class="sub">Queued</div>
+          </div>
+          <span class="status pending">—</span>
+        </div>
+        <div class="list-item">
+          <div class="thumb has-image"><img src="images/stickers/max/morning.png" alt="Good morning"></div>
+          <div class="meta">
+            <div class="name">Good morning</div>
+            <div class="sub">Queued</div>
+          </div>
+          <span class="status pending">—</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">States to implement</h2>
+        <div class="card" style="font-size:13px;color:var(--text-muted);">
+          <p><strong>Loading:</strong> progress bar + per-item status</p>
+          <p><strong>Partial failure:</strong> retry button on failed stickers</p>
+          <p><strong>Complete:</strong> auto-navigate to Preview</p>
+          <p><strong>Background:</strong> “We’ll notify you in Telegram”</p>
+        </div>
+      </section>
+
+      <div class="sticky-footer">
+        <a class="btn btn-primary" href="preview.html?pack=max">View preview (demo)</a>
+        <a class="btn btn-ghost" href="index.html">Continue in background</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

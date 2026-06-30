@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asset Library — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Asset Library</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a class="back" href="index.html">←</a>
+      <h1>Asset Library</h1>
+      <a class="action-link" href="asset-add.html">+ Add</a>
+    </header>
+
+    <main class="app-main">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Persistent character library. Users save photos of people, pets, vehicles, etc. Assets are reused across all generations for consistency.
+      </div>
+
+      <section class="section">
+        <div class="chip-row">
+          <span class="chip selected">All</span>
+          <span class="chip">People</span>
+          <span class="chip">Pets</span>
+          <span class="chip">Objects</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Your assets</h2>
+        <div class="card-grid three">
+          <a href="asset-detail.html?asset=max" class="card-tile has-image selected">
+            <img src="images/assets/max-primary.jpg" alt="Max">
+            <div class="tile-caption">
+              <span class="label">Max</span><br>
+              <span>Pet · 3 photos</span>
+            </div>
+          </a>
+          <a href="asset-detail.html?asset=sarah" class="card-tile has-image">
+            <img src="images/assets/sarah-primary.jpg" alt="Sarah">
+            <div class="tile-caption">
+              <span class="label">Sarah</span><br>
+              <span>Person · 2 photos</span>
+            </div>
+          </a>
+          <a href="asset-detail.html" class="card-tile has-image">
+            <img src="images/assets/car-primary.jpg" alt="My car">
+            <div class="tile-caption">
+              <span class="label">My car</span><br>
+              <span>Object · 1 photo</span>
+            </div>
+          </a>
+          <a href="asset-add.html" class="card-tile">
+            <span class="icon">➕</span>
+            <span class="label">Add asset</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Empty state (new user)</h2>
+        <div class="placeholder">
+          <p><strong>No assets yet</strong></p>
+          <p>Upload photos of friends, pets, or characters to start creating stickers.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="asset-add.html">Add your first asset</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html">
+        <span class="nav-icon">🏠</span>
+        Home
+      </a>
+      <a href="assets.html" class="active">
+        <span class="nav-icon">📁</span>
+        Assets
+      </a>
+      <a href="create-pack.html">
+        <span class="nav-icon">✨</span>
+        Create
+      </a>
+      <a href="preview.html">
+        <span class="nav-icon">📦</span>
+        Packs
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

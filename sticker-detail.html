@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticker Detail — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Sticker Detail</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a id="back-link" class="back" href="preview.html?pack=max">←</a>
+      <h1 id="sticker-title">Laughing</h1>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Single sticker view. Actions: regenerate, edit prompt, remove from pack, remix as template. Animated stickers show loop preview (post-MVP).
+      </div>
+
+      <section class="section">
+        <img id="sticker-image" class="sticker-preview" src="images/stickers/max/laughing.png" alt="Generated sticker">
+        <p style="text-align:center;font-size:12px;color:var(--text-muted);margin:8px 0 0;">512 × 512 · Sample PNG (WebP in production)</p>
+      </section>
+
+      <section class="section">
+        <div class="card">
+          <p style="margin:0;"><strong>Prompt used</strong></p>
+          <p id="sticker-prompt" style="margin:8px 0 0;font-size:13px;color:var(--text-muted);"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Metadata</h2>
+        <div class="chip-row">
+          <span id="meta-asset" class="chip">Asset: Max</span>
+          <span id="meta-style" class="chip">Style: Cartoon</span>
+          <span class="badge mvp">Static</span>
+          <span class="badge later">Animated · later</span>
+        </div>
+      </section>
+
+      <div class="sticky-footer">
+        <div class="btn-row">
+          <button class="btn btn-secondary" type="button">↻ Regenerate this sticker</button>
+          <a class="btn btn-ghost" href="remix.html">Use as remix template</a>
+          <button class="btn btn-ghost" type="button" style="color:var(--danger);border-color:var(--danger);">Remove from pack</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="packs.js"></script>
+  <script>
+    const packId = getPackId();
+    const pack = getPack(packId);
+    const stickerId = new URLSearchParams(window.location.search).get('sticker') || 'laughing';
+    const sticker = pack.stickers[stickerId] || pack.stickers.laughing;
+
+    document.getElementById('back-link').href = packPreviewUrl(packId);
+    document.getElementById('sticker-title').textContent = sticker.title;
+    document.getElementById('sticker-image').src = stickerImagePath(pack, stickerId in pack.stickers ? stickerId : 'laughing');
+    document.getElementById('sticker-image').alt = sticker.title;
+    document.getElementById('sticker-prompt').textContent = sticker.prompt;
+    document.getElementById('meta-asset').textContent = `Asset: ${pack.assetName}`;
+    document.getElementById('meta-style').textContent = `Style: ${pack.style}`;
+  </script>
+</body>
+</html>

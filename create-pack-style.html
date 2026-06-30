@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Pack — Step 2 — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Create Pack (2/3)</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a class="back" href="create-pack.html">←</a>
+      <h1>Style &amp; ideas</h1>
+      <span class="step">2 / 3</span>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Step 2: pick a visual style, select AI-suggested sticker ideas, and add the user's own ideas. Each selected idea becomes one sticker in the pack.
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">Visual style</h2>
+        <div class="chip-row">
+          <span class="chip">Classic</span>
+          <span class="chip selected">Cartoon</span>
+          <span class="chip">Anime</span>
+          <span class="chip">Chibi</span>
+          <span class="chip">Pixel art</span>
+          <span class="chip">3D</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Sticker ideas</h2>
+        <p style="margin:0 0 10px;font-size:14px;color:var(--text-muted);">Pick AI suggestions or add your own · tap to toggle</p>
+
+        <p style="margin:0 0 8px;font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">AI suggestions</p>
+        <div class="chip-row" id="ai-ideas">
+          <span class="chip selected" data-toggle>😂 Laughing</span>
+          <span class="chip selected" data-toggle>😭 Crying</span>
+          <span class="chip selected" data-toggle>🎉 Celebrating</span>
+          <span class="chip selected" data-toggle>👍 Thanks</span>
+          <span class="chip selected" data-toggle>☀️ Good morning</span>
+          <span class="chip" data-toggle>🎮 Gaming</span>
+          <span class="chip" data-toggle>💼 Working</span>
+          <span class="chip" data-toggle>😴 Sleepy</span>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-ghost" type="button">↻ Regenerate ideas</button>
+        </div>
+
+        <p style="margin:16px 0 8px;font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Your ideas</p>
+        <div class="idea-add-row">
+          <input id="idea-input" type="text" placeholder="e.g. Wearing sunglasses, Holding coffee">
+          <button id="add-idea-btn" class="btn btn-secondary" type="button">+ Add</button>
+        </div>
+        <div class="chip-row" id="custom-ideas">
+          <span class="chip custom selected">🕶️ Wearing sunglasses <button type="button" aria-label="Remove">×</button></span>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;color:var(--text-muted);">Add short scene or emotion labels — one idea = one sticker.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Summary</h2>
+        <div class="card">
+          <p style="margin:0;"><strong>Asset:</strong> Max</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+            <img src="images/assets/max-primary.jpg" alt="Max" style="width:40px;height:40px;border-radius:8px;object-fit:cover;">
+            <span style="font-size:13px;color:var(--text-muted);">Reference photo attached</span>
+          </div>
+          <p style="margin:8px 0 0;"><strong>Style:</strong> Cartoon</p>
+          <p id="summary-count" style="margin:8px 0 0;"><strong>Stickers:</strong> 6 selected · Reaction pack</p>
+        </div>
+      </section>
+
+      <div class="sticky-footer">
+        <a class="btn btn-primary" href="generating.html">Generate pack →</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const aiIdeas = document.getElementById('ai-ideas');
+    const customIdeas = document.getElementById('custom-ideas');
+    const ideaInput = document.getElementById('idea-input');
+    const summaryCount = document.getElementById('summary-count');
+
+    function updateSummary() {
+      const selectedAi = aiIdeas.querySelectorAll('.chip.selected').length;
+      const selectedCustom = customIdeas.querySelectorAll('.chip.selected').length;
+      const total = selectedAi + selectedCustom;
+      summaryCount.innerHTML = `<strong>Stickers:</strong> ${total} selected · Reaction pack`;
+    }
+
+    aiIdeas.addEventListener('click', (event) => {
+      const chip = event.target.closest('.chip[data-toggle]');
+      if (!chip) return;
+      chip.classList.toggle('selected');
+      updateSummary();
+    });
+
+    function bindCustomChip(chip) {
+      chip.addEventListener('click', (event) => {
+        if (event.target.tagName === 'BUTTON') {
+          chip.remove();
+          updateSummary();
+          return;
+        }
+        chip.classList.toggle('selected');
+        updateSummary();
+      });
+    }
+
+    customIdeas.querySelectorAll('.chip.custom').forEach(bindCustomChip);
+
+    function addIdea() {
+      const text = ideaInput.value.trim();
+      if (!text) return;
+
+      const chip = document.createElement('span');
+      chip.className = 'chip custom selected';
+      chip.innerHTML = `${text} <button type="button" aria-label="Remove">×</button>`;
+      customIdeas.appendChild(chip);
+      bindCustomChip(chip);
+      ideaInput.value = '';
+      updateSummary();
+    }
+
+    document.getElementById('add-idea-btn').addEventListener('click', addIdea);
+    ideaInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        addIdea();
+      }
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>

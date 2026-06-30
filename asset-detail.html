@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asset Detail — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Asset Detail</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a class="back" href="assets.html">←</a>
+      <h1 id="asset-name">Max</h1>
+      <a class="action-link" href="asset-add.html">Edit</a>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        View/edit asset metadata and reference photos. Show packs that use this asset. Delete with confirmation.
+      </div>
+
+      <section class="section">
+        <img id="asset-hero" class="asset-photo hero" src="images/assets/max-primary.jpg" alt="Primary reference">
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Details</h2>
+        <div class="card">
+          <p><strong>Type:</strong> <span id="asset-type">Pet</span></p>
+          <p><strong>Reference photos:</strong> <span id="asset-photos">3</span></p>
+          <p><strong>Used in:</strong> <span id="asset-packs">1 pack</span></p>
+        </div>
+      </section>
+
+      <section class="section" id="reference-section">
+        <h2 class="section-title">Reference photos</h2>
+        <div class="card-grid three" id="reference-grid"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Packs using this asset</h2>
+        <div id="linked-packs"></div>
+      </section>
+
+      <div class="sticky-footer">
+        <div class="btn-row">
+          <a id="create-pack-btn" class="btn btn-primary" href="create-pack.html">Create pack with Max</a>
+          <a class="btn btn-ghost" href="#" style="color:var(--danger);border-color:var(--danger);">Delete asset</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="packs.js"></script>
+  <script>
+    const ASSETS = {
+      max: {
+        name: 'Max',
+        type: 'Pet',
+        photo: 'images/assets/max-primary.jpg',
+        references: [
+          { src: 'images/assets/max-primary.jpg', label: 'Primary' },
+          { src: 'images/assets/max-side.jpg', label: 'Side view' }
+        ],
+        packId: 'max'
+      },
+      sarah: {
+        name: 'Sarah',
+        type: 'Person',
+        photo: 'images/assets/sarah-primary.jpg',
+        references: [
+          { src: 'images/assets/sarah-primary.jpg', label: 'Primary' }
+        ],
+        packId: 'sarah'
+      }
+    };
+
+    const assetId = new URLSearchParams(window.location.search).get('asset') || 'max';
+    const asset = ASSETS[assetId] || ASSETS.max;
+    const pack = getPack(asset.packId);
+
+    document.getElementById('asset-name').textContent = asset.name;
+    document.getElementById('asset-hero').src = asset.photo;
+    document.getElementById('asset-hero').alt = `${asset.name} primary reference`;
+    document.getElementById('asset-type').textContent = asset.type;
+    document.getElementById('asset-photos').textContent = asset.references.length;
+    document.getElementById('asset-packs').textContent = '1 pack';
+    document.getElementById('create-pack-btn').textContent = `Create pack with ${asset.name}`;
+    document.getElementById('create-pack-btn').href = 'create-pack.html';
+
+    const refGrid = document.getElementById('reference-grid');
+    asset.references.forEach((ref, index) => {
+      const tile = document.createElement('div');
+      tile.className = `card-tile has-image${index === 0 ? ' selected' : ''}`;
+      tile.innerHTML = `
+        <img src="${ref.src}" alt="${ref.label}">
+        <div class="tile-caption"><span class="label">${ref.label}</span></div>
+      `;
+      refGrid.appendChild(tile);
+    });
+    const addTile = document.createElement('div');
+    addTile.className = 'card-tile';
+    addTile.innerHTML = '<span class="icon">➕</span><span>Add</span>';
+    refGrid.appendChild(addTile);
+
+    const linked = document.getElementById('linked-packs');
+    linked.innerHTML = `
+      <a href="${packPreviewUrl(asset.packId)}" class="list-item" style="text-decoration:none;color:inherit;">
+        <div class="thumb has-image"><img src="${stickerImagePath(pack, 'laughing')}" alt="${pack.headerTitle}"></div>
+        <div class="meta">
+          <div class="name">${pack.headerTitle}</div>
+          <div class="sub">5 stickers · ${pack.status}</div>
+        </div>
+      </a>
+    `;
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publish — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Publish</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a id="back-link" class="back" href="preview.html?pack=max">←</a>
+      <h1>Publish pack</h1>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Publish via Telegram Bot API (createStickerSet / addStickerToSet). Validate WebP format, size limits, pack title. Show success with link to install pack in Telegram.
+      </div>
+
+      <section class="section">
+        <div class="sticker-grid" id="publish-grid" style="grid-template-columns:repeat(5,1fr);gap:6px;"></div>
+      </section>
+
+      <section class="section">
+        <div class="field">
+          <label>Pack name</label>
+          <input id="pack-name" type="text" value="Max Reactions">
+        </div>
+        <div class="field">
+          <label>Short name (Telegram URL)</label>
+          <input id="short-name" type="text" value="max_reactions_by_user">
+        </div>
+        <div class="field">
+          <label>Emoji association (cover)</label>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img id="cover-sticker" src="images/stickers/max/laughing.png" alt="Cover sticker" style="width:48px;height:48px;object-fit:contain;border-radius:8px;border:1px solid var(--border);background:#fafafa;">
+            <input id="cover-emoji" type="text" value="🐕" maxlength="2" style="width:80px;">
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Telegram requirements</h2>
+        <div class="card" style="font-size:13px;color:var(--text-muted);">
+          <p>✓ 512×512 WebP static stickers</p>
+          <p>✓ Transparent background</p>
+          <p>✓ Max 120 stickers per pack</p>
+          <p>✓ Valid short name (unique, lowercase)</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Success state</h2>
+        <div id="success-card" class="card" style="background:#dcfce7;border-color:#22c55e;display:none;">
+          <p style="margin:0;"><strong>✓ Pack published!</strong></p>
+          <p style="margin:8px 0 0;font-size:13px;">User can add pack in Telegram and share link.</p>
+        </div>
+        <div id="draft-note" class="card" style="font-size:13px;color:var(--text-muted);">
+          This pack is still a draft. Publishing will create a new Telegram sticker set.
+        </div>
+      </section>
+
+      <div class="sticky-footer">
+        <a class="btn btn-primary" href="index.html">Publish to Telegram</a>
+        <a id="preview-back" class="btn btn-ghost" href="preview.html?pack=max">Back to preview</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="packs.js"></script>
+  <script>
+    const packId = getPackId();
+    const pack = getPack(packId);
+
+    document.getElementById('back-link').href = packPreviewUrl(packId);
+    document.getElementById('preview-back').href = packPreviewUrl(packId);
+    document.getElementById('pack-name').value = pack.packName;
+    document.getElementById('short-name').value = pack.shortName;
+    document.getElementById('cover-emoji').value = pack.emoji;
+    document.getElementById('cover-sticker').src = stickerImagePath(pack, 'laughing');
+
+    const grid = document.getElementById('publish-grid');
+    stickerIds(pack).forEach((id) => {
+      const cell = document.createElement('div');
+      cell.className = 'sticker-cell has-image';
+      cell.innerHTML = `<img src="${stickerImagePath(pack, id)}" alt="${pack.stickers[id].title}">`;
+      grid.appendChild(cell);
+    });
+
+    if (pack.status === 'Published') {
+      document.getElementById('success-card').style.display = 'block';
+      document.getElementById('draft-note').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

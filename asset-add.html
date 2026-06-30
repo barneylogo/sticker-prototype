@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Asset — Sticker App Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-label">Screen: Add Asset</div>
+
+  <div class="phone">
+    <div class="phone-status">Telegram Mini App · Wireframe</div>
+
+    <header class="app-header">
+      <a class="back" href="assets.html">←</a>
+      <h1>Add asset</h1>
+    </header>
+
+    <main class="app-main no-bottom-nav">
+      <div class="dev-note">
+        <strong>Dev note</strong>
+        Support camera, gallery upload, and optional name/type tags. Multiple reference photos improve character consistency.
+      </div>
+
+      <section class="section">
+        <div class="placeholder image upload-preview">
+          <img src="images/assets/max-primary.jpg" alt="Upload preview">
+          <div class="overlay">📷 Tap to change photo</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="field">
+          <label>Asset name</label>
+          <input type="text" placeholder="e.g. Max, Sarah, My car" value="">
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select>
+            <option>Person</option>
+            <option selected>Pet</option>
+            <option>Object / Vehicle</option>
+            <option>Other character</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Additional reference photos (optional)</label>
+          <div class="card-grid three" style="margin-top:8px;">
+            <div class="card-tile"><span class="icon">➕</span><span>Add photo</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="sticky-footer">
+        <div class="btn-row">
+          <a class="btn btn-primary" href="assets.html">Save asset</a>
+          <a class="btn btn-ghost" href="assets.html">Cancel</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
